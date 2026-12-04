@@ -6,7 +6,11 @@ services:
     - PUID=1000
     - PGID=1000
     - TZ=America/Chicago
-    - DOCKER_MODS=linuxserver/mods:universal-calibre
+    # Pinned to the versioned mod tag. The floating 'universal-calibre'
+    # tag currently resolves to the same digest, but pinning makes the
+    # Calibre version explicit and stops it silently advancing to a newer
+    # upstream release on the next container recreate.
+    - DOCKER_MODS=linuxserver/mods:universal-calibre-v9.20.0
     - OAUTHLIB_RELAX_TOKEN_SCOPE=1
     volumes:
     - calibre-web-swarm_config:/config
