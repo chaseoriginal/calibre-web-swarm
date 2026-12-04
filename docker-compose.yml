@@ -18,7 +18,16 @@ services:
     deploy:
       placement:
         constraints:
-        - node.role==manager
+          # The config volume is node-local (a Docker "local" scope volume
+          # lives on the node that created it), and port 8083 is published
+          # in host mode, so the task must stay on the one node that owns
+          # both. `node.role==manager` happens to select that node today
+          # because ore-dock-110-1 is the only manager -- but if another
+          # node is ever promoted, the task could reschedule onto a node
+          # with no volume, come up "healthy" with an EMPTY /config, and
+          # the dashboard would silently lose its accounts and settings.
+          # Pin by hostname, like glance-swarm and homepage-swarm do.
+          - node.hostname==ore-dock-110-1
       restart_policy:
         condition: on-failure
 volumes:
