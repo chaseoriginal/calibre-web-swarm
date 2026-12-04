@@ -10,6 +10,10 @@ services:
     - OAUTHLIB_RELAX_TOKEN_SCOPE=1
     volumes:
     - calibre-web-swarm_config:/config
+    # The shared Calibre library. Book paths inside metadata.db are RELATIVE
+    # to the library root, so this volume mounts at the same path in both
+    # stacks and each app resolves the same files.
+    - calibre-library:/books
     ports:
     - target: 8083
       published: 8083
@@ -33,3 +37,5 @@ services:
 volumes:
   calibre-web-swarm_config:
     name: calibre-web-swarm_config
+  calibre-library:
+    name: calibre-library
